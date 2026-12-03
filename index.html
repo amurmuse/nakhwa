@@ -15,6 +15,7 @@
     max-width:88vw;text-align:center;color:rgba(232,226,210,.78);font:15px/1.5 "Nanum Myeongjo","Noto Serif KR","Batang",serif;
     letter-spacing:.08em;pointer-events:none;text-shadow:0 1px 10px #000;transition:opacity 1.4s ease}
   #hint.off{opacity:0}
+  #hint:not(.off){pointer-events:auto}   /* 떠 있는 동안 아래 겹친 버튼이 눌리지 않게 막는다 */
   #hint{white-space:pre-line}   /* 문장마다 줄을 바꾼다 */
   /* 모든 토스트는 기기와 화면에 상관없이 가운데 */
   #hint{top:50%;bottom:auto;transform:translate(-50%,-50%);z-index:4;padding:14px 22px;border-radius:12px;
