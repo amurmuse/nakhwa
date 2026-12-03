@@ -16,15 +16,11 @@
     letter-spacing:.08em;pointer-events:none;text-shadow:0 1px 10px #000;transition:opacity 1.4s ease}
   #hint.off{opacity:0}
   #hint{white-space:pre-line}   /* 문장마다 줄을 바꾼다 */
-  /* 화면 가운데 토스트: 첫 화면은 항상, 뱃사공의 시선 안내는 모바일(터치)에서만 */
-  body:not(.pano) #hint{top:50%;bottom:auto;transform:translate(-50%,-50%);z-index:4;padding:14px 22px;border-radius:12px;
+  /* 모든 토스트는 기기와 화면에 상관없이 가운데 */
+  #hint{top:50%;bottom:auto;transform:translate(-50%,-50%);z-index:4;padding:14px 22px;border-radius:12px;
     background:rgba(0,0,0,.6);color:rgba(242,237,225,.92);text-shadow:none;transition:opacity .6s ease;width:max-content}
   #hint b{display:block;font-size:16.5px;font-weight:400;margin-bottom:6px}
   #hint small{font-size:12.5px;color:rgba(242,237,225,.62)}
-  @media (pointer:coarse){
-    body.pano #hint{top:50%;bottom:auto;transform:translate(-50%,-50%);z-index:4;padding:14px 22px;border-radius:12px;
-      background:rgba(0,0,0,.6);color:rgba(242,237,225,.92);text-shadow:none;transition:opacity .6s ease;width:max-content}
-  }
   #bubble{position:fixed;left:0;top:0;z-index:2;max-width:min(330px,78vw);width:max-content;padding:14px 18px 12px;border-radius:10px;
     background:rgba(0,0,0,.64);border:1px solid rgba(255,255,255,.08);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);
     color:#f2ede1;font-family:"Batang","바탕","BatangChe","Nanum Myeongjo","Noto Serif KR",serif;pointer-events:none;
@@ -33,7 +29,8 @@
   #bubble::after{content:"";position:absolute;top:100%;left:calc(50% + var(--tail,0px));margin-left:-8px;border:8px solid transparent;border-top-color:rgba(0,0,0,.64)}
   #bubble .q{margin:0;font-size:16px;line-height:1.8;white-space:pre-line;letter-spacing:.02em}
   #bubble .by{margin:8px 0 0;font-size:12.5px;color:rgba(242,237,225,.62);text-align:right}
-  #ui{position:fixed;z-index:3;top:calc(16px + env(safe-area-inset-top,0px));right:calc(16px + env(safe-area-inset-right,0px));display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+  /* 버튼은 화면 위쪽 가운데에 세로로 쌓는다 */
+  #ui{position:fixed;z-index:3;top:calc(16px + env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:8px}
   #ui button{padding:8px 14px;border-radius:999px;border:1px solid rgba(232,226,210,.25);background:rgba(0,0,0,.35);color:rgba(232,226,210,.85);
     font:13px/1 "Batang","Nanum Myeongjo",serif;letter-spacing:.06em;cursor:pointer;touch-action:manipulation}
   #stick{position:fixed;z-index:3;display:none;left:calc(24px + env(safe-area-inset-left,0px));bottom:calc(24px + env(safe-area-inset-bottom,0px));
@@ -53,7 +50,7 @@
 <div id="hint" role="status"><b>유유자적 뱃사공을 누르면 당신에게 한마디를 던져줍니다.</b><small>TIP, 뱃사공의 시선에서 낙화축제를 즐길 수 있습니다.</small></div>
 <div id="bubble" role="status" aria-live="polite"><p class="q"></p><p class="by"></p></div>
 <div id="stick" aria-hidden="true"><div class="knob"></div><span>노 젓기</span></div>
-<div id="ui"><button id="fest" type="button" aria-pressed="false">✦ 낙화축제</button><button id="eye" type="button" aria-pressed="false">⟳ 뱃사공의 시선으로</button><button id="music" type="button" aria-pressed="false">♪ 음악 켜기</button></div>
+<div id="ui"><button id="fest" type="button" aria-pressed="false">✦ 낙화축제</button><button id="eye" type="button" aria-pressed="false">⟳ 직접 노 젓기</button><button id="music" type="button" aria-pressed="false">♪ 음악 켜기</button></div>
 <script>
 (() => {
 'use strict';
@@ -1147,7 +1144,7 @@ function exitPano(){
   if (view===0) return;
   view=0; hv=0; drive.t=drive.u=0; boat.v=0; keys.clear();
   bubble.classList.remove('show'); document.body.classList.remove('pano');
-  eyeBtn.textContent='⟳ 뱃사공의 시선으로'; eyeBtn.setAttribute('aria-pressed','false');
+  eyeBtn.textContent='⟳ 직접 노 젓기'; eyeBtn.setAttribute('aria-pressed','false');
 }
 eyeBtn.addEventListener('click',()=>{ if (!musicTouched && !musicOn) setMusic(true); view===1?exitPano():enterPano(); });
 const festBtn=document.getElementById('fest');
