@@ -29,8 +29,8 @@
   #bubble::after{content:"";position:absolute;top:100%;left:calc(50% + var(--tail,0px));margin-left:-8px;border:8px solid transparent;border-top-color:rgba(0,0,0,.64)}
   #bubble .q{margin:0;font-size:16px;line-height:1.8;white-space:pre-line;letter-spacing:.02em}
   #bubble .by{margin:8px 0 0;font-size:12.5px;color:rgba(242,237,225,.62);text-align:right}
-  /* 버튼은 화면 위쪽 가운데에 세로로 쌓는다 */
-  #ui{position:fixed;z-index:3;top:calc(16px + env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:8px}
+  /* 버튼은 화면 한가운데(가로·세로 중앙)에 세로로 쌓는다 */
+  #ui{position:fixed;z-index:3;top:50%;left:50%;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:8px}
   #ui button{padding:8px 14px;border-radius:999px;border:1px solid rgba(232,226,210,.25);background:rgba(0,0,0,.35);color:rgba(232,226,210,.85);
     font:13px/1 "Batang","Nanum Myeongjo",serif;letter-spacing:.06em;cursor:pointer;touch-action:manipulation}
   #stick{position:fixed;z-index:3;display:none;left:calc(24px + env(safe-area-inset-left,0px));bottom:calc(24px + env(safe-area-inset-bottom,0px));
